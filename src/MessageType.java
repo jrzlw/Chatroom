@@ -1,0 +1,22 @@
+public interface MessageType {
+    int COMMON=1;
+    int REQUEST_ALL_HISTORY=2;
+    int REQUEST_USER_HISTORY=3;
+    int REQUEST_CONTENT_HISTORY=4;
+    int REQUEST_ONLINE_USER_LIST=5;
+    int START_DELIVERY=6;
+    int END_DELIVERY=7;
+    int DELIVERY=8;
+    int USER_ONLINE_INFO=9;
+    int LOGOUT=10;
+    int CLEAR=11;
+    int LOGIN_SUCCEED=12;
+    int SYSTEM_ANNOUNCE=13;
+    int LOGIN_REQUEST=14;
+    int LAST_RECEIVER=15;
+    int USER=16;
+    int ADDITION=17;
+    int SEARCH_BY_USERNAME=18;
+    int SEARCH_BY_KEYWORD=19;
+    int SEARCH_RECEIVER=20;
+}

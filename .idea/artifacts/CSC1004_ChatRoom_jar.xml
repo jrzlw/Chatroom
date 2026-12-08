@@ -1,0 +1,8 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="CSC1004_ChatRoom:jar">
+    <output-path>$PROJECT_DIR$/out/artifacts/CSC1004_ChatRoom_jar</output-path>
+    <root id="archive" name="CSC1004_ChatRoom.jar">
+      <element id="module-output" name="CSC1004_ChatRoom" />
+    </root>
+  </artifact>
+</component>

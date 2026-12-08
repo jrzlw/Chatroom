@@ -1,0 +1,44 @@
+### IntelliJ IDEA ###
+out/*
+# Keep only the final runnable exports under out/artifacts.
+!out/artifacts/
+out/artifacts/*
+!out/artifacts/Client.jar
+!out/artifacts/Server.jar
+!out/artifacts/History.txt
+History.txt
+**/History.txt
+Start-Client.cmd
+Start-Server.cmd
+*.before-path-fix
+.diagnostics/
+*.class
+*.log
+hs_err_pid*.log
+replay_pid*.log
+
+### Eclipse ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/main/**/bin/
+!**/src/test/**/bin/
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+### VS Code ###
+.vscode/
+
+### Mac OS ###
+.DS_Store
+
