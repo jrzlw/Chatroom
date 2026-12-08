@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSC1004 ChatRoom</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">C</div>
+      <div>
+        <h1>CSC1004</h1>
+        <p>ChatRoom</p>
+      </div>
+    </div>
+
+    <div class="me" id="me" hidden>
+      <span class="avatar" id="me-avatar">?</span>
+      <div class="me-text">
+        <strong id="me-name"></strong>
+        <span id="me-id"></span>
+      </div>
+      <button class="icon-button" id="logout" type="button" title="退出登录">⏻</button>
+    </div>
+
+    <div class="section-head">
+      <h2>在线用户</h2>
+      <span class="badge" id="online-count">0</span>
+    </div>
+    <ul class="users" id="online-list"></ul>
+
+    <div class="status" id="status">正在连接…</div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div class="room-title"><span>#</span> 公共聊天室</div>
+      <form class="search" id="search-form" autocomplete="off">
+        <input id="search" type="search" placeholder="关键词或 from:昵称" aria-label="搜索历史消息">
+        <button type="submit">搜索</button>
+      </form>
+      <button class="ghost" id="back" type="button" hidden>返回聊天</button>
+    </header>
+
+    <section class="messages" id="messages" aria-live="polite"></section>
+    <section class="messages" id="results" hidden>
+      <div class="results-head">
+        <h2 id="results-title">搜索结果</h2>
+        <span class="muted" id="results-count"></span>
+      </div>
+      <div class="results-list" id="results-list"></div>
+    </section>
+
+    <form class="composer" id="composer" hidden>
+      <textarea id="input" rows="1" maxlength="4000"
+                placeholder="输入消息，Enter 发送，Shift+Enter 换行"></textarea>
+      <button class="primary" id="send" type="submit">发送</button>
+    </form>
+  </main>
+</div>
+
+<div class="login" id="login">
+  <form class="login-card" id="login-form">
+    <div class="logo large">C</div>
+    <h2>加入聊天室</h2>
+    <p class="muted">首次使用请输入昵称。已有编号时，输入 <b>#编号</b> 恢复昵称。</p>
+    <input id="nickname" maxlength="32" placeholder="昵称，或 #12345" autocomplete="off" autofocus>
+    <button class="primary" type="submit">进入聊天室</button>
+    <p class="hint" id="login-hint"></p>
+  </form>
+</div>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

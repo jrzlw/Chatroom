@@ -126,7 +126,7 @@ public class Client extends JFrame implements ActionListener, KeyListener {
         try
         {
             Message tmp=(Message)(reader.readObject());
-            textArea.setText("\n>>>\n\nPlease Input Your UserName:");
+            textArea.setText("\n>>>\n\nPlease Input Your UserName\n(or type #12345 to get an old account):\n\n");
             boolean loop=true;
             // continue to listen to the server until (forced) logout
             while(tmp!=null&&loop)
@@ -172,12 +172,25 @@ public class Client extends JFrame implements ActionListener, KeyListener {
                     {
 
                         userId=tmp.id;//assign ID from server
+                        if(tmp.content!=null&&!tmp.content.isEmpty())userName=tmp.content;//server may return the stored nickname
                         tryLogin=false;//login
                         textArea.setText("\n>>>\n\nWelcome "+userName+" !!!\n\n>>>\n\n");
+                        textArea.append("Your number is #"+userId+".\n");
+                        textArea.append("Remember it: next time log in with #"+userId+".\n\n");
                         textArea.append("Click [Group] to chat !! -> \n\n");
                         Title.setText("Welcome QwQ!~");
                         Send(new Message(MessageType.REQUEST_ONLINE_USER_LIST));
                         channel=ChannelType.ONLINE_USER_LIST;//ask for history message
+                        break;
+                    }
+                    case MessageType.LOGIN_FAILED:
+                    {
+                        //the server rejected the nickname or the number: allow another try
+                        tryLogin=true;
+                        hasSent=false;
+                        textArea.append(">>>\n\n"+tmp.content);
+                        textArea.append("\n\nPlease enter your nickname or #number:\n\n");
+                        textField.setText("");
                         break;
                     }
                     case MessageType.SYSTEM_ANNOUNCE://receive a system announce

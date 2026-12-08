@@ -10,6 +10,8 @@ public class Message implements Serializable {
     public Date sendTime;
     public int id;
     public int type;
+    /** SQLite row id; 0 when the message was never stored (or the database write failed). */
+    public long msgId;
 
     public Message(String Content)
     {

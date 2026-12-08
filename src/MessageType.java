@@ -19,4 +19,5 @@ public interface MessageType {
     int SEARCH_BY_USERNAME=18;
     int SEARCH_BY_KEYWORD=19;
     int SEARCH_RECEIVER=20;
+    int LOGIN_FAILED=21;
 }
